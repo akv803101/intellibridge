@@ -7,7 +7,7 @@
 <style>
   /* Brand palette: docs/brand-colors.md */
   :root{
-    --sky:#6BA3F5; --navy:#12192E; --amber:#F5A623; --soft:#5B8FD4; --royal:#2A52C0; --dark:#13161a;
+    --orange:#f97316; --sky:#6BA3F5; --navy:#12192E; --amber:#F5A623; --soft:#5B8FD4; --royal:#2A52C0; --dark:#13161a;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
@@ -26,20 +26,21 @@
     background:radial-gradient(60% 80% at 15% 20%, rgba(107,163,245,.14), transparent 70%),
                radial-gradient(50% 70% at 95% 100%, rgba(245,166,35,.12), transparent 70%);
   }
-  .front svg.logo{width:520px;height:auto;position:relative}
+  .front svg.logo{width:520px;height:auto;position:relative;margin-top:-30px}
+  .tagline{position:absolute;left:0;right:0;bottom:48px;text-align:center;color:#c9d3ea;font-size:17px;font-weight:600;letter-spacing:.06em}
   .stripe{position:absolute;left:0;right:0;bottom:0;height:8px;display:flex}
   .stripe i{display:block;height:100%}
   .stripe i:nth-child(1){flex:62;background:var(--soft)}
-  .stripe i:nth-child(2){flex:62;background:var(--royal)}
+  .stripe i:nth-child(2){flex:62;background:var(--orange)}
   .stripe i:nth-child(3){flex:38;background:var(--amber)}
 
   .back{background:#fff;color:var(--navy);padding:46px 52px 40px 60px;display:flex;flex-direction:column;justify-content:space-between}
   .back::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;
-    background:linear-gradient(180deg,var(--sky) 0 40%,var(--royal) 40% 75%,var(--amber) 75%)}
+    background:linear-gradient(180deg,var(--sky) 0 40%,var(--orange) 40% 75%,var(--amber) 75%)}
   .head{display:flex;align-items:center;gap:16px}
   .head svg{width:56px;height:auto;flex:none}
   .head h2{font-size:28px;font-weight:800;letter-spacing:-.01em}
-  .head h2 span{color:var(--royal)}
+  .head h2 span{color:var(--orange)}
   .sub{margin-top:14px;font-size:14.5px;color:#4a5578;line-height:1.55;max-width:400px}
   .rows{display:grid;gap:14px}
   .row{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600}
@@ -59,18 +60,19 @@
 <div>
   <div class="label">Front</div>
   <div class="card front">
-    <!-- Official logo: public/intellibridge-logo.svg -->
+    <!-- Logo as on intellibridge.in -->
     <svg class="logo" viewBox="0 0 300 92" role="img" aria-label="IntelliBridge">
       <polygon points="40,12 66,26 40,40 14,26" fill="#6BA3F5"/>
       <polygon points="14,26 40,40 40,68 14,54" fill="#12192E" stroke="#fff" stroke-opacity=".12" stroke-width=".6"/>
       <polygon points="66,26 40,40 40,68 66,54" fill="#F5A623"/>
       <line x1="40" y1="12" x2="40" y2="40" stroke="#fff" stroke-width="0.5" opacity="0.2"/>
       <rect x="80" y="16" width="3" height="52" rx="1.5" fill="#5B8FD4"/>
-      <text x="90" y="46" font-family="'Arial Black','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="900" fill="#ffffff" letter-spacing="0.5">INTELLIBRIDGE</text>
-      <rect x="90" y="54" width="62" height="2" rx="1" fill="#5B8FD4"/>
-      <rect x="156" y="54" width="62" height="2" rx="1" fill="#2A52C0"/>
-      <rect x="222" y="54" width="38" height="2" rx="1" fill="#F5A623"/>
+      <text x="90" y="46" font-family="'Arial Black','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="900" letter-spacing="0.35"><tspan fill="#ffffff">Intelli</tspan><tspan fill="#f97316">Bridge</tspan></text>
+      <rect x="90" y="54" width="86" height="2" rx="1" fill="#5B8FD4"/>
+      <rect x="178" y="54" width="88" height="2" rx="1" fill="#f97316"/>
+      <rect x="268" y="54" width="20" height="2" rx="1" fill="#F5A623"/>
     </svg>
+    <div class="tagline">AI for Business Analysts &amp; Consultants</div>
     <div class="stripe"><i></i><i></i><i></i></div>
   </div>
 </div>
@@ -83,7 +85,7 @@
         <svg viewBox="12 10 56 60"><polygon points="40,12 66,26 40,40 14,26" fill="#6BA3F5"/><polygon points="14,26 40,40 40,68 14,54" fill="#12192E"/><polygon points="66,26 40,40 40,68 66,54" fill="#F5A623"/></svg>
         <h2>Intelli<span>Bridge</span></h2>
       </div>
-      <p class="sub">Intelligent solutions that bridge the gap between your data and your decisions.</p>
+      <p class="sub">AI for Business Analysts &amp; Consultants. India's live AI programme for non-tech professionals — no coding needed.</p>
     </div>
     <div class="rows">
       <div class="row"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span>www.intellibridge.in</div>
