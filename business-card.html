@@ -5,38 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IntelliBridge — Business Card</title>
 <style>
+  /* Brand palette: docs/brand-colors.md */
   :root{
-    --navy:#0a1228; --navy2:#111d3f; --cyan:#22d3ee; --violet:#7c5cff;
-    --ink:#0a1228; --muted:#8a96b8; --paper:#f6f8fc;
+    --sky:#6BA3F5; --navy:#12192E; --amber:#F5A623; --soft:#5B8FD4; --royal:#2A52C0; --dark:#13161a;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    min-height:100vh; background:#e9edf5; font-family:"Inter","Segoe UI",system-ui,sans-serif;
+    min-height:100vh; background:#e9edf5; font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:36px; padding:40px 16px;
   }
   .label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6b7694;margin-bottom:10px;text-align:center}
-  /* Standard card 3.5in x 2in at 96dpi, scaled 2x for screen */
+  /* 3.5in x 2in at 2x screen scale */
   .card{
     width:672px; height:384px; border-radius:14px; position:relative; overflow:hidden;
-    box-shadow:0 20px 50px rgba(10,18,40,.28), 0 2px 6px rgba(10,18,40,.2);
+    box-shadow:0 20px 50px rgba(18,25,46,.28), 0 2px 6px rgba(18,25,46,.2);
   }
-  .front{background:radial-gradient(120% 140% at 0% 0%, var(--navy2) 0%, var(--navy) 60%);color:#fff}
-  .front svg.bridge{position:absolute;inset:0;width:100%;height:100%}
-  .front .brand{position:absolute;left:48px;bottom:36px}
-  .logo{display:flex;align-items:center;gap:14px}
-  .mark{width:54px;height:54px}
-  .wordmark{font-size:38px;font-weight:700;letter-spacing:-.02em}
-  .wordmark b{font-weight:700;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .tag{margin-top:10px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);padding-left:68px}
-  .back{background:var(--paper);color:var(--ink);padding:48px 52px;display:flex;flex-direction:column;justify-content:space-between}
-  .back::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(180deg,var(--cyan),var(--violet))}
-  .back h2{font-size:26px;letter-spacing:-.01em}
-  .back p.sub{margin-top:6px;font-size:14px;color:#55618a;line-height:1.5;max-width:380px}
+  .front{background:var(--dark);display:grid;place-items:center}
+  .front::before{ /* subtle cube-face glow */
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(60% 80% at 15% 20%, rgba(107,163,245,.14), transparent 70%),
+               radial-gradient(50% 70% at 95% 100%, rgba(245,166,35,.12), transparent 70%);
+  }
+  .front svg.logo{width:520px;height:auto;position:relative}
+  .stripe{position:absolute;left:0;right:0;bottom:0;height:8px;display:flex}
+  .stripe i{display:block;height:100%}
+  .stripe i:nth-child(1){flex:62;background:var(--soft)}
+  .stripe i:nth-child(2){flex:62;background:var(--royal)}
+  .stripe i:nth-child(3){flex:38;background:var(--amber)}
+
+  .back{background:#fff;color:var(--navy);padding:46px 52px 40px 60px;display:flex;flex-direction:column;justify-content:space-between}
+  .back::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;
+    background:linear-gradient(180deg,var(--sky) 0 40%,var(--royal) 40% 75%,var(--amber) 75%)}
+  .head{display:flex;align-items:center;gap:16px}
+  .head svg{width:56px;height:auto;flex:none}
+  .head h2{font-size:28px;font-weight:800;letter-spacing:-.01em}
+  .head h2 span{color:var(--royal)}
+  .sub{margin-top:14px;font-size:14.5px;color:#4a5578;line-height:1.55;max-width:400px}
   .rows{display:grid;gap:14px}
-  .row{display:flex;align-items:center;gap:14px;font-size:16px}
-  .ico{width:34px;height:34px;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:none}
-  .ico svg{width:17px;height:17px;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .small{position:absolute;right:30px;top:30px;width:36px;height:36px;opacity:.9}
+  .row{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600}
+  .ico{width:36px;height:36px;border-radius:10px;background:var(--navy);display:grid;place-items:center;flex:none}
+  .ico svg{width:18px;height:18px;stroke:var(--sky);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .row:nth-child(3) .ico svg{stroke:var(--amber)}
   @media print{
     @page{size:3.5in 2in;margin:0}
     body{background:none;padding:0;gap:0;display:block}
@@ -50,37 +59,19 @@
 <div>
   <div class="label">Front</div>
   <div class="card front">
-    <svg class="bridge" viewBox="0 0 672 384" fill="none" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cff"/></linearGradient>
-      </defs>
-      <!-- bridge arch of network nodes -->
-      <path d="M40 250 Q336 20 632 250" stroke="url(#g)" stroke-width="2.5" opacity=".9"/>
-      <path d="M40 250 Q336 80 632 250" stroke="url(#g)" stroke-width="1" opacity=".35"/>
-      <g stroke="url(#g)" stroke-width="1.5" opacity=".7">
-        <line x1="130" y1="170" x2="130" y2="250"/><line x1="230" y1="125" x2="230" y2="250"/>
-        <line x1="336" y1="108" x2="336" y2="250"/><line x1="442" y1="125" x2="442" y2="250"/>
-        <line x1="542" y1="170" x2="542" y2="250"/>
-      </g>
-      <line x1="20" y1="250" x2="652" y2="250" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/>
-      <g fill="#22d3ee">
-        <circle cx="130" cy="170" r="5"/><circle cx="230" cy="125" r="5"/><circle cx="336" cy="108" r="7" fill="#fff"/>
-        <circle cx="442" cy="125" r="5" fill="#7c5cff"/><circle cx="542" cy="170" r="5" fill="#7c5cff"/>
-        <circle cx="40" cy="250" r="7"/><circle cx="632" cy="250" r="7" fill="#7c5cff"/>
-      </g>
+    <!-- Official logo: public/intellibridge-logo.svg -->
+    <svg class="logo" viewBox="0 0 300 92" role="img" aria-label="IntelliBridge">
+      <polygon points="40,12 66,26 40,40 14,26" fill="#6BA3F5"/>
+      <polygon points="14,26 40,40 40,68 14,54" fill="#12192E" stroke="#fff" stroke-opacity=".12" stroke-width=".6"/>
+      <polygon points="66,26 40,40 40,68 66,54" fill="#F5A623"/>
+      <line x1="40" y1="12" x2="40" y2="40" stroke="#fff" stroke-width="0.5" opacity="0.2"/>
+      <rect x="80" y="16" width="3" height="52" rx="1.5" fill="#5B8FD4"/>
+      <text x="90" y="46" font-family="'Arial Black','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="900" fill="#ffffff" letter-spacing="0.5">INTELLIBRIDGE</text>
+      <rect x="90" y="54" width="62" height="2" rx="1" fill="#5B8FD4"/>
+      <rect x="156" y="54" width="62" height="2" rx="1" fill="#2A52C0"/>
+      <rect x="222" y="54" width="38" height="2" rx="1" fill="#F5A623"/>
     </svg>
-    <div class="brand">
-      <div class="logo">
-        <svg class="mark" viewBox="0 0 54 54" fill="none">
-          <defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
-          <rect x="1" y="1" width="52" height="52" rx="14" fill="#0a1228" stroke="url(#m)" stroke-width="2"/>
-          <path d="M10 36 Q27 12 44 36" stroke="url(#m)" stroke-width="3.5" stroke-linecap="round"/>
-          <circle cx="10" cy="36" r="3.5" fill="#22d3ee"/><circle cx="44" cy="36" r="3.5" fill="#7c5cff"/><circle cx="27" cy="22" r="3.5" fill="#fff"/>
-        </svg>
-        <div class="wordmark">Intelli<b>Bridge</b></div>
-      </div>
-      <div class="tag">Connecting data to decisions</div>
-    </div>
+    <div class="stripe"><i></i><i></i><i></i></div>
   </div>
 </div>
 
@@ -88,13 +79,16 @@
   <div class="label">Back</div>
   <div class="card back">
     <div>
-      <h2>IntelliBridge</h2>
+      <div class="head">
+        <svg viewBox="12 10 56 60"><polygon points="40,12 66,26 40,40 14,26" fill="#6BA3F5"/><polygon points="14,26 40,40 40,68 14,54" fill="#12192E"/><polygon points="66,26 40,40 40,68 66,54" fill="#F5A623"/></svg>
+        <h2>Intelli<span>Bridge</span></h2>
+      </div>
       <p class="sub">Intelligent solutions that bridge the gap between your data and your decisions.</p>
     </div>
     <div class="rows">
-      <div class="row"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.500 0 18M12 3c-3 3.5-3 14.500 0 18"/></svg></span>www.intellibridge.com</div>
-      <div class="row"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>hello@intellibridge.com</div>
-      <div class="row"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>+1 (555) 000-0000</div>
+      <div class="row"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span>www.intellibridge.in</div>
+      <div class="row"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>connect@intellibridge.in</div>
+      <div class="row"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>+91 91622 52625</div>
     </div>
   </div>
 </div>
